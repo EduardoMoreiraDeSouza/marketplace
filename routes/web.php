@@ -23,8 +23,12 @@ require __DIR__.'/auth.php';
 
 // rota admin
 
-route::get('admin/dashboard', [AdminController::class, 'dashboard'])->middleware('auth')->name('admin.dashboard');
+route::get('admin/dashboard', [AdminController::class, 'dashboard'])
+    ->middleware(['auth', 'admin'])
+    ->name('admin.dashboard');
 
 // rora vendedor
 
-route::get('vendor/dashboard', [VendorController::class, 'dashboard'])->middleware('auth')->name('vendor.dashboard');
+route::get('vendor/dashboard', [VendorController::class, 'dashboard'])
+    ->middleware(['auth', 'vendor'])
+    ->name('vendor.dashboard');

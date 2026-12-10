@@ -28,7 +28,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if ($request->user()->rule === 'admin') {
+            return redirect()->intended(route('admin.dashboard'));
+        } elseif ($request->user()->rule === 'vendor') {
+            return redirect()->intended(route('vendor.dashboard'));
+        } elseif ($request->user()->rule === 'user') {
+            return redirect()->intended(route('dashboard'));
+        } else {
+            return redirect('login')->with('error', 'Não Autorizado!');
+        }
     }
 
     /**
